@@ -20,7 +20,9 @@ The data sets for training the DPLR model and DW model are uploaded to [Zenodo](
 
 ## Packages Used
 
-### 1. plumed_v2.8.1_patch
+### 1. plumed_v2.8.1_patch (published workflow)
+
+For new simulations, see the [current PLUMED actions](../README.md#reactive-voronoi-cvs-in-plumed) and the [glycine migration notes](https://github.com/Zhang-pchao/GlycineTautomerism/blob/main/Voronoi_collective_variables/README.md). The patch instructions below reproduce the archived input.
 Requiring the installation of the [OPES](https://www.plumed.org/doc-v2.8/user-doc/html/_o_p_e_s.html) module.
 
 To use Voronoi CVs code, put the three .cpp files above into /your_plumed_path/plumed/src/colvar, and then compile plumed.

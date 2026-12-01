@@ -2,7 +2,7 @@
 
 This directory contains [`VoronoiD3.cpp`](./VoronoiD3.cpp), a PLUMED custom collective variable used by the OPES-DPMD nitrogen-reduction workflow. It measures a defect-weighted distance between ordinary water O centers and one or more special reactive sites, such as the top N atom of an N₂H-related environment.
 
-The file is a **project-specific legacy Action**. For a general implementation with explicit selections and current `VORONOI_COORDINATION`, `VORONOI_DISTANCE`, and `VORONOI_POSITION` Actions, start from the [Reactive Soft-Voronoi collective-variable guide](https://zhang-pchao.github.io/code/reactive-voronoi). The guide also explains how to validate exact and neighbor-list modes before adding OPES bias.
+Keep this custom action with the archived production input for reproduction. For a new input, the PLUMED development version provides [VORONOI_DISTANCE](https://www.plumed.org/doc-master/user-doc/html/VORONOI_DISTANCE/) with explicit center groups.
 
 ## Action and geometry
 
@@ -136,15 +136,9 @@ A successful driver run confirms that the Action parses and evaluates on the sup
 
 ## Migration path
 
-The current tutorial provides a safer general mapping:
+For the published single-site selection, include the water oxygens and the reactive N in `CENTERS`, and the transferable hydrogens in `ASSIGNED`. In `REFERENCE`, enter 2 for each water oxygen and 1 for the reactive N, in center order. Set `GROUP1` to the water oxygens and `GROUP2` to the reactive N to select only the water–site pairs. Additional reactive sites require their own reference occupancies.
 
-| Legacy concept | Current API |
-| --- | --- |
-| Smooth occupancy defects | `VORONOI_COORDINATION` with explicit `CENTERS`, `ASSIGNED`, and `REFERENCE` |
-| Water--reactive-site defect distance | `VORONOI_DISTANCE` with explicit `GROUP1` and `GROUP2` |
-| Index or slab-position moments | `VORONOI_POSITION` with a physical `AXIS` and fixed `ORIGIN` |
-
-The current API avoids inferring chemistry from the last `NRX` entries and makes the reference occupancy and pair semantics explicit. Keep `VoronoiD3.cpp` for reproducing the published OPES-DPMD NRR workflow; use the [complete guide](https://zhang-pchao.github.io/code/reactive-voronoi) for new systems.
+The archived assignment uses `exp(LAMBDA * distance)`; the current assignment uses `exp(-KAPPA * distance)`. With the same length units, the archived `LAMBDA=-5` thus corresponds to `KAPPA=5`. Check the distance and its derivatives on the same frames in full-pair mode, then validate any neighbor-list cutoff separately before applying OPES.
 
 ## References
 
@@ -152,4 +146,4 @@ The current API avoids inferring chemistry from the last `NRX` entries and makes
 - [Archived OPES input](../Enhanced_Sampling/OPES_MD/input.plumed)
 - [Source: `VoronoiD3.cpp`](./VoronoiD3.cpp)
 - [Research repository](https://github.com/Zhang-pchao/research)
-- [Reactive Soft-Voronoi guide](https://zhang-pchao.github.io/code/reactive-voronoi)
+- Official PLUMED manual: [VORONOI_DISTANCE](https://www.plumed.org/doc-master/user-doc/html/VORONOI_DISTANCE/).

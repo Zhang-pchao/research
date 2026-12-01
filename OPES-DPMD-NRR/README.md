@@ -60,9 +60,7 @@ Resources for running OPES-enhanced molecular dynamics with the trained potentia
 - `OPES_MD/conf.lmp` – Initial atomic configuration compatible with the LAMMPS run.
 
 ### `Voronoi_collective_variables/`
-Custom PLUMED collective-variable implementation.
-
-- `VoronoiD3.cpp` – Source code extending PLUMED with the `VORONOID3` collective variable, including neighbor-list acceleration options and lambda-parameterized switching functions for counting reactive Voronoi environments.
+The archived `VoronoiD3.cpp` computes a defect-weighted water–nitrogen distance for the published input. For a new calculation, use [VORONOI_DISTANCE](https://www.plumed.org/doc-master/user-doc/html/VORONOI_DISTANCE/) with explicit water and reactive-site groups. See the [CV migration notes](Voronoi_collective_variables/README.md#migration-path).
 
 ## Software Environment
 
